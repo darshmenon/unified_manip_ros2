@@ -9,3 +9,10 @@ urdf: robots/xarm7/xarm7.urdf
 srdf: robots/xarm7/xarm7.srdf
 base_link: link_base
 tip_link: link_eef
+gripper:
+  plugin: joint_position
+  topic: /gripper_controller/commands
+  joints: [gripper_finger_joint]
+  open: [0.0]
+  closed: [0.3]
+  tcp_offset: 0.15

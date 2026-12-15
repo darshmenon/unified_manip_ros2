@@ -63,3 +63,30 @@ def test_srdf_robot_name_matches_urdf(path):
     u = ET.parse(os.path.join(DESC, arm.urdf)).getroot().get('name')
     s = ET.parse(os.path.join(DESC, arm.srdf)).getroot().get('name')
     assert u == s
+
+
+@pytest.mark.parametrize('path', [p for p in ARMS if 'gripper:' in open(p).read()])
+def test_gripper_joints_exist_in_urdf(path):
+    import xml.etree.ElementTree as ET
+    arm = registry.load_arm(path)
+    joints = {j.get('name') for j in ET.parse(os.path.join(DESC, arm.urdf)).getroot().iter('joint')}
+    g = arm.gripper
+    assert set(g['joints']) <= joints
+    assert len(g['open']) == len(g['closed']) == len(g['joints'])
+    assert g['plugin'] in registry.GRIPPERS
+
+
+@pytest.mark.parametrize('path', [p for p in ARMS if 'urdf:' in open(p).read()])
+def test_ros2_control_config(path):
+    import xml.etree.ElementTree as ET
+    from unified_manip import ros2_control_config as rc
+    arm = registry.load_arm(path)
+    text = rc.inject(open(os.path.join(DESC, arm.urdf)).read(), arm)
+    block = ET.fromstring(text).find('ros2_control')
+    declared = {j.get('name') for j in block.findall('joint')}
+    assert set(arm.joints) <= declared
+    params = rc.controller_params(arm)
+    assert rc.arm_controller_name(arm) in params['controller_manager']['ros__parameters']
+    if arm.gripper:
+        assert set(arm.gripper['joints']) <= declared
+        assert rc.gripper_controller_name(arm) in params

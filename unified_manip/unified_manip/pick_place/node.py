@@ -76,7 +76,12 @@ class PickPlace(Node):
                                      float(self.arm.gripper.get('tcp_offset', 0.0)))
             for s in steps:
                 if s.position is not None:
-                    plan = self.planner.plan_pose(s.position, s.quaternion)
+                    plan = None
+                    for attempt in range(3):  # sampling-based planning occasionally misses a tight pose goal
+                        plan = self.planner.plan_pose(s.position, s.quaternion)
+                        if plan is not None:
+                            break
+                        self.get_logger().warn(f'{s.name}: planning attempt {attempt + 1} failed')
                     if plan is None:
                         return self._say(f'FAIL at {s.name}: no plan to {[round(v, 3) for v in s.position]}')
                     self.controller.execute(*plan)

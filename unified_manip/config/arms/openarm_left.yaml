@@ -10,3 +10,10 @@ srdf: robots/openarm/openarm.srdf
 base_link: openarm_left_link0
 tip_link: openarm_left_hand_tcp
 grasp_orientation: [-0.5673, 0.3129, 0.2571, 0.7171]
+gripper:
+  plugin: joint_position
+  topic: /left_gripper_controller/commands
+  joints: [openarm_left_finger_joint1]
+  open: [0.044]
+  closed: [0.024]
+  tcp_offset: 0.0

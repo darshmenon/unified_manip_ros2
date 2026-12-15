@@ -9,3 +9,10 @@ urdf: robots/kuka_iiwa7/kuka_iiwa7.urdf
 srdf: robots/kuka_iiwa7/kuka_iiwa7.srdf
 base_link: lbr_link_0
 tip_link: lbr_link_ee
+gripper:
+  plugin: joint_position
+  topic: /gripper_controller/commands
+  joints: [gripper_finger_joint]
+  open: [0.0]
+  closed: [0.3]
+  tcp_offset: 0.15

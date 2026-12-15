@@ -5,7 +5,7 @@
 <!-- =================================================================================== -->
 <robot name="fr3">
   <group name="fr3_arm">
-    <chain base_link="fr3_link0" tip_link="fr3_link8"/>
+    <chain base_link="fr3_link0" tip_link="fr3_hand_tcp"/>
   </group>
   <group_state group="fr3_arm" name="ready">
     <joint name="fr3_joint1" value="0"/>
@@ -49,4 +49,38 @@
   <disable_collisions link1="fr3_link6" link2="fr3_link7" reason="Adjacent"/>
   <disable_collisions link1="fr3_link6" link2="fr3_link8" reason="Default"/>
   <disable_collisions link1="fr3_link7" link2="fr3_link8" reason="Adjacent"/>
+  <group name="fr3_hand">
+    <link name="fr3_hand"/>
+    <link name="fr3_leftfinger"/>
+    <link name="fr3_rightfinger"/>
+    <joint name="fr3_finger_joint1"/>
+    <passive_joint name="fr3_finger_joint2"/>
+  </group>
+  <group_state group="fr3_hand" name="open">
+    <joint name="fr3_finger_joint1" value="0.035"/>
+    <joint name="fr3_finger_joint2" value="0.035"/>
+  </group_state>
+  <group_state group="fr3_hand" name="close">
+    <joint name="fr3_finger_joint1" value="0"/>
+    <joint name="fr3_finger_joint2" value="0"/>
+  </group_state>
+  <end_effector group="fr3_hand" name="fr3_hand" parent_group="fr3_arm" parent_link="fr3_hand_tcp"/>
+  <disable_collisions link1="fr3_hand" link2="fr3_leftfinger" reason="Adjacent"/>
+  <disable_collisions link1="fr3_hand" link2="fr3_rightfinger" reason="Adjacent"/>
+  <disable_collisions link1="fr3_leftfinger" link2="fr3_rightfinger" reason="Default"/>
+  <disable_collisions link1="fr3_hand" link2="fr3_link3" reason="Never"/>
+  <disable_collisions link1="fr3_hand" link2="fr3_link4" reason="Never"/>
+  <disable_collisions link1="fr3_hand" link2="fr3_link6" reason="Never"/>
+  <disable_collisions link1="fr3_hand" link2="fr3_link7" reason="Adjacent"/>
+  <disable_collisions link1="fr3_hand" link2="fr3_link8" reason="Adjacent"/>
+  <disable_collisions link1="fr3_leftfinger" link2="fr3_link3" reason="Never"/>
+  <disable_collisions link1="fr3_leftfinger" link2="fr3_link4" reason="Never"/>
+  <disable_collisions link1="fr3_leftfinger" link2="fr3_link6" reason="Never"/>
+  <disable_collisions link1="fr3_leftfinger" link2="fr3_link7" reason="Never"/>
+  <disable_collisions link1="fr3_leftfinger" link2="fr3_link8" reason="Never"/>
+  <disable_collisions link1="fr3_link3" link2="fr3_rightfinger" reason="Never"/>
+  <disable_collisions link1="fr3_link4" link2="fr3_rightfinger" reason="Never"/>
+  <disable_collisions link1="fr3_link6" link2="fr3_rightfinger" reason="Never"/>
+  <disable_collisions link1="fr3_link7" link2="fr3_rightfinger" reason="Never"/>
+  <disable_collisions link1="fr3_link8" link2="fr3_rightfinger" reason="Never"/>
 </robot>

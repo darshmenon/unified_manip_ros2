@@ -4,7 +4,8 @@
 Starts the full stack for one arm, picks a point just below its home tool pose (so it is reachable by
 construction) and places it 10 cm to the side. Prints DONE or the failing step.
 
-  python3 tools/check_pick_place.py ur5e
+  python3 tools/check_pick_place.py ur5e                       # fake kinematic simulator
+  CONTROLLERS=ros2_control python3 tools/check_pick_place.py ur5e   # real ros2_control controllers, mock hardware
 """
 import os
 import signal
@@ -26,7 +27,8 @@ if not registry.description_paths(arm):
     print(f'{name:18s} SKIP (no URDF)')
     sys.exit(0)
 
-stack = subprocess.Popen(['ros2', 'launch', 'unified_manip', 'pick_place.launch.py', f'arm:={name}'],
+stack = subprocess.Popen(['ros2', 'launch', 'unified_manip', 'pick_place.launch.py', f'arm:={name}',
+                          f'controllers:={os.environ.get("CONTROLLERS", "fake")}'],
                          stdout=open(f'/tmp/claude-1000/pp_{name}.log', 'w'), stderr=subprocess.STDOUT,
                          preexec_fn=os.setsid)
 rclpy.init()
@@ -56,7 +58,7 @@ try:
             spin(0.5)
     if tf:
         t, r = tf.transform.translation, tf.transform.rotation
-        top = t.z - 0.10  # pre-grasp (top + 0.10) is exactly the home tool height
+        top = t.z - 0.10 - float(arm.gripper.get('tcp_offset', 0.0))  # pre-grasp is exactly the home tool height
         pick, place = Pose(), Pose()
         pick.position.x, pick.position.y, pick.position.z = t.x, t.y, top
         place.position.x, place.position.y, place.position.z = t.x, t.y + 0.10, top

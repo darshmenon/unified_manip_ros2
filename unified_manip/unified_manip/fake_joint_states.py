@@ -28,7 +28,7 @@ class FakeJointStates(Node):
         self.t0 = None
         self.pub = self.create_publisher(JointState, self.arm.joint_states_topic, 10)
         self.create_subscription(JointTrajectory, self.arm.trajectory_topic, self._on_traj, 10)
-        # gripper: follow open/close commands on the arm's gripper topic (fingers ramp at 0.1 m/s)
+        # gripper: follow open/close commands on the arm's gripper topic (fingers ramp at 0.4 per second)
         g = self.arm.gripper if self.arm.gripper.get('plugin') == 'joint_position' else {}
         self.finger_idx = [self.names.index(j) for j in g.get('joints', []) if j in self.names]
         self.finger_target = {i: self.q[i] for i in self.finger_idx}
@@ -61,7 +61,7 @@ class FakeJointStates(Node):
                 a = (t - ta) / max(tb - ta, 1e-9)
                 self.q[:self.arm.dof] = [x + a * (y - x) for x, y in zip(qa, qb)]
         for i, tgt in self.finger_target.items():
-            self.q[i] += max(-0.002, min(0.002, tgt - self.q[i]))
+            self.q[i] += max(-0.008, min(0.008, tgt - self.q[i]))
         self.pub.publish(JointState(header=_stamp(self), name=self.names, position=list(self.q)))
 
 

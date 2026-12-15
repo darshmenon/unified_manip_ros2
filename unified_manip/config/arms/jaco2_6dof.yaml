@@ -10,3 +10,10 @@ srdf: robots/jaco2_6dof/jaco2_6dof.srdf
 base_link: j2n6s300_link_base
 tip_link: j2n6s300_end_effector
 grasp_orientation: [0.7263, -0.6798, 0.0685, 0.0751]
+gripper:
+  plugin: joint_position
+  topic: /jaco2_gripper/commands
+  joints: [j2n6s300_joint_finger_1, j2n6s300_joint_finger_2, j2n6s300_joint_finger_3]
+  open: [0.0, 0.0, 0.0]
+  closed: [1.1, 1.1, 1.1]
+  tcp_offset: 0.0

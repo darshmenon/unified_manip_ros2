@@ -8,4 +8,11 @@ home: [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785]
 urdf: robots/franka/franka.urdf
 srdf: robots/franka/franka.srdf
 base_link: fr3_link0
-tip_link: fr3_link8
+tip_link: fr3_hand_tcp
+gripper:
+  plugin: joint_position
+  topic: /fr3_hand_controller/commands
+  joints: [fr3_finger_joint1]
+  open: [0.04]
+  closed: [0.028]
+  tcp_offset: 0.0

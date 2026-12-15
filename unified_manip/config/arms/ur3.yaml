@@ -10,3 +10,10 @@ srdf: robots/ur3/ur3.srdf
 base_link: base_link
 tip_link: tool0
 object_x: 0.35
+gripper:
+  plugin: joint_position
+  topic: /gripper_controller/commands
+  joints: [gripper_finger_joint]
+  open: [0.0]
+  closed: [0.3]
+  tcp_offset: 0.15
