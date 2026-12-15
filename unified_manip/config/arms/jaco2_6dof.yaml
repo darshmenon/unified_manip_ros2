@@ -1,0 +1,7 @@
+name: jaco2_6dof
+joints: [j2n6s300_joint_1, j2n6s300_joint_2, j2n6s300_joint_3, j2n6s300_joint_4, j2n6s300_joint_5, j2n6s300_joint_6]
+trajectory_topic: /joint_trajectory_controller/joint_trajectory
+position_topic: /forward_position_controller/commands
+joint_states_topic: /joint_states
+moveit_group: arm
+home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

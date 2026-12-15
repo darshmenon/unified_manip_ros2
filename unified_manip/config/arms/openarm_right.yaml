@@ -1,0 +1,7 @@
+name: openarm_right
+joints: [openarm_right_joint1, openarm_right_joint2, openarm_right_joint3, openarm_right_joint4, openarm_right_joint5, openarm_right_joint6, openarm_right_joint7]
+trajectory_topic: /right_joint_trajectory_controller/joint_trajectory
+position_topic: /forward_position_controller/commands
+joint_states_topic: /joint_states
+moveit_group: right_arm
+home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

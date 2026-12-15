@@ -1,0 +1,7 @@
+name: ur10
+joints: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
+trajectory_topic: /arm_controller/joint_trajectory
+position_topic: /forward_position_controller/commands
+joint_states_topic: /joint_states
+moveit_group: ur_manipulator
+home: [0.0, -1.57, 1.57, -1.57, -1.57, 0.0]
