@@ -3,7 +3,7 @@ joints: [joint1, joint2, joint3, joint4, joint5, joint6, joint7]
 trajectory_topic: /xarm7_traj_controller/joint_trajectory
 position_topic: /forward_position_controller/commands
 joint_states_topic: /joint_states
-moveit_group: xarm7
+moveit_group: manipulator
 home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 urdf: robots/xarm7/xarm7.urdf
 srdf: robots/xarm7/xarm7.srdf

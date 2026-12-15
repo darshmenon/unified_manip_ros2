@@ -19,4 +19,4 @@ Add an arm: drop a YAML in `config/arms/`. Add a plugin: subclass `ControllerPlu
 
 ## Descriptions
 
-`unified_manip_description` ships URDF, SRDF and meshes for ur3, ur5e, ur10, ur10e, franka (FR3), panda, xarm5, xarm6, xarm7 and fanuc_m710ic. Other arms (kinova, kuka, jaco, openarm) have joint and topic configs only, with no URDF yet. Licenses are in `unified_manip_description/LICENSES.md`.
+`unified_manip_description` ships URDF, SRDF and meshes for ur3, ur5e, ur10, ur10e, franka (FR3), panda, xarm5, xarm6, xarm7, fanuc_m710ic, kinova_gen3, kinova_gen3_lite, kuka_iiwa7 and kuka_iiwa14. Jaco2 and OpenArm have joint and topic configs only, with no URDF yet. Licenses are in `unified_manip_description/LICENSES.md`.

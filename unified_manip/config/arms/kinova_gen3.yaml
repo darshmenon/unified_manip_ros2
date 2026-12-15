@@ -5,3 +5,5 @@ position_topic: /forward_position_controller/commands
 joint_states_topic: /joint_states
 moveit_group: manipulator
 home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+urdf: robots/kinova_gen3/kinova_gen3.urdf
+srdf: robots/kinova_gen3/kinova_gen3.srdf

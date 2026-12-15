@@ -3,7 +3,7 @@ joints: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wr
 trajectory_topic: /arm_controller/joint_trajectory
 position_topic: /forward_position_controller/commands
 joint_states_topic: /joint_states
-moveit_group: ur_manipulator
+moveit_group: manipulator
 home: [0.0, -1.57, 1.57, -1.57, -1.57, 0.0]
 urdf: robots/ur5e/ur5e.urdf
 srdf: robots/ur5e/ur5e.srdf

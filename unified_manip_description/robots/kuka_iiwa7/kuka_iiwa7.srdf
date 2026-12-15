@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="lbr_iiwa7_r800">
+  <group name="manipulator">
+    <chain base_link="lbr_link_0" tip_link="lbr_link_ee" />
+  </group>
+  <group_state name="home" group="manipulator">
+    <joint name="lbr_A1" value="0" />
+    <joint name="lbr_A2" value="0" />
+    <joint name="lbr_A3" value="0" />
+    <joint name="lbr_A4" value="0" />
+    <joint name="lbr_A5" value="0" />
+    <joint name="lbr_A6" value="0" />
+    <joint name="lbr_A7" value="0" />
+  </group_state>
+  <disable_collisions link1="lbr_link_0" link2="lbr_link_1" reason="Adjacent" />
+  <disable_collisions link1="lbr_link_1" link2="lbr_link_2" reason="Adjacent" />
+  <disable_collisions link1="lbr_link_2" link2="lbr_link_3" reason="Adjacent" />
+  <disable_collisions link1="lbr_link_3" link2="lbr_link_4" reason="Adjacent" />
+  <disable_collisions link1="lbr_link_4" link2="lbr_link_5" reason="Adjacent" />
+  <disable_collisions link1="lbr_link_5" link2="lbr_link_6" reason="Adjacent" />
+  <disable_collisions link1="lbr_link_6" link2="lbr_link_7" reason="Adjacent" />
+  <disable_collisions link1="lbr_link_7" link2="lbr_link_ee" reason="Adjacent" />
+</robot>

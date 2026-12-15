@@ -10,3 +10,5 @@ Copied from upstream packages and kept under their own licenses. The repo's Apac
 | panda, fanuc_m710ic | moveit_resources (BSD-3) |
 
 Check each upstream license before redistributing the meshes commercially.
+| kinova_gen3, kinova_gen3_lite | Kinovarobotics/ros2_kortex (BSD-3, Kinova Inc.) |
+| kuka_iiwa7, kuka_iiwa14 | lbr-stack/lbr_iiwa7_r800_description and lbr_iiwa14_r820_description (Apache-2.0) |

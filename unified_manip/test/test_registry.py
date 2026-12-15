@@ -46,3 +46,20 @@ def test_urdf_srdf_match_arm(path):
     for m in urdf.iter('mesh'):  # every mesh resolves inside the repo
         rel = m.get('filename').replace('package://unified_manip_description/', '')
         assert os.path.isfile(os.path.join(DESC, rel)), rel
+
+
+@pytest.mark.parametrize('path', [p for p in ARMS if 'urdf:' in open(p).read()])
+def test_moveit_group_exists_in_srdf(path):
+    import xml.etree.ElementTree as ET
+    arm = registry.load_arm(path)
+    groups = {g.get('name') for g in ET.parse(os.path.join(DESC, arm.srdf)).getroot().iter('group')}
+    assert arm.moveit_group in groups, f'{arm.moveit_group} not in {groups}'
+
+
+@pytest.mark.parametrize('path', [p for p in ARMS if 'urdf:' in open(p).read()])
+def test_srdf_robot_name_matches_urdf(path):
+    import xml.etree.ElementTree as ET
+    arm = registry.load_arm(path)
+    u = ET.parse(os.path.join(DESC, arm.urdf)).getroot().get('name')
+    s = ET.parse(os.path.join(DESC, arm.srdf)).getroot().get('name')
+    assert u == s

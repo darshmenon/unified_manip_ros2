@@ -31,15 +31,21 @@ class MoveItPlanner(PlannerPlugin):
         deadline = time.time() + 5.0
         while not fut.done() and time.time() < deadline:
             time.sleep(0.01)
-        if not fut.done() or not fut.result().accepted:
+        if not fut.done():
+            self.node.get_logger().error('move_group did not answer the goal request in time')
+            return None
+        if not fut.result().accepted:
+            self.node.get_logger().error('move_group rejected the goal')
             return None
         res_fut = fut.result().get_result_async()
         while not res_fut.done() and time.time() < deadline + 5.0:
             time.sleep(0.01)
         if not res_fut.done():
+            self.node.get_logger().error('move_group did not return a result in time')
             return None
         res = res_fut.result().result
         if res.error_code.val != 1:
+            self.node.get_logger().error(f'moveit error code {res.error_code.val} (see moveit_msgs/MoveItErrorCodes)')
             return None
         pts = res.planned_trajectory.joint_trajectory.points
         order = res.planned_trajectory.joint_trajectory.joint_names

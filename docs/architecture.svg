@@ -38,7 +38,7 @@
   <text x="120" y="448" text-anchor="middle" class="s">robots/&lt;arm&gt;/&lt;arm&gt;.urdf</text>
   <text x="120" y="466" text-anchor="middle" class="s">robots/&lt;arm&gt;/&lt;arm&gt;.srdf</text>
   <text x="120" y="484" text-anchor="middle" class="s">robots/&lt;arm&gt;/meshes/</text>
-  <text x="120" y="516" text-anchor="middle" class="s">10 arms with URDF + SRDF</text>
+  <text x="120" y="516" text-anchor="middle" class="s">14 arms with URDF + SRDF</text>
 
   <!-- manager -->
   <rect class="core" x="300" y="170" width="300" height="260"/>

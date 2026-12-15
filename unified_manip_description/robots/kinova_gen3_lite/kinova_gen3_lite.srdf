@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="gen3_lite">
+  <group name="manipulator">
+    <chain base_link="base_link" tip_link="end_effector_link" />
+  </group>
+  <group_state name="home" group="manipulator">
+    <joint name="joint_1" value="0" />
+    <joint name="joint_2" value="0" />
+    <joint name="joint_3" value="0" />
+    <joint name="joint_4" value="0" />
+    <joint name="joint_5" value="0" />
+    <joint name="joint_6" value="0" />
+  </group_state>
+  <disable_collisions link1="arm_link" link2="forearm_link" reason="Adjacent" />
+  <disable_collisions link1="arm_link" link2="shoulder_link" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="shoulder_link" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="world" reason="Adjacent" />
+  <disable_collisions link1="dummy_link" link2="end_effector_link" reason="Adjacent" />
+  <disable_collisions link1="dummy_link" link2="gripper_base_link" reason="Adjacent" />
+  <disable_collisions link1="dummy_link" link2="left_finger_dist_link" reason="Adjacent" />
+  <disable_collisions link1="dummy_link" link2="left_finger_prox_link" reason="Adjacent" />
+  <disable_collisions link1="dummy_link" link2="right_finger_dist_link" reason="Adjacent" />
+  <disable_collisions link1="dummy_link" link2="right_finger_prox_link" reason="Adjacent" />
+  <disable_collisions link1="dummy_link" link2="tool_frame" reason="Adjacent" />
+  <disable_collisions link1="dummy_link" link2="upper_wrist_link" reason="Adjacent" />
+  <disable_collisions link1="end_effector_link" link2="gripper_base_link" reason="Adjacent" />
+  <disable_collisions link1="end_effector_link" link2="left_finger_dist_link" reason="Adjacent" />
+  <disable_collisions link1="end_effector_link" link2="left_finger_prox_link" reason="Adjacent" />
+  <disable_collisions link1="end_effector_link" link2="right_finger_dist_link" reason="Adjacent" />
+  <disable_collisions link1="end_effector_link" link2="right_finger_prox_link" reason="Adjacent" />
+  <disable_collisions link1="end_effector_link" link2="tool_frame" reason="Adjacent" />
+  <disable_collisions link1="end_effector_link" link2="upper_wrist_link" reason="Adjacent" />
+  <disable_collisions link1="forearm_link" link2="lower_wrist_link" reason="Adjacent" />
+  <disable_collisions link1="gripper_base_link" link2="left_finger_dist_link" reason="Adjacent" />
+  <disable_collisions link1="gripper_base_link" link2="left_finger_prox_link" reason="Adjacent" />
+  <disable_collisions link1="gripper_base_link" link2="right_finger_dist_link" reason="Adjacent" />
+  <disable_collisions link1="gripper_base_link" link2="right_finger_prox_link" reason="Adjacent" />
+  <disable_collisions link1="gripper_base_link" link2="tool_frame" reason="Adjacent" />
+  <disable_collisions link1="gripper_base_link" link2="upper_wrist_link" reason="Adjacent" />
+  <disable_collisions link1="left_finger_dist_link" link2="left_finger_prox_link" reason="Adjacent" />
+  <disable_collisions link1="left_finger_dist_link" link2="right_finger_dist_link" reason="Adjacent" />
+  <disable_collisions link1="left_finger_dist_link" link2="right_finger_prox_link" reason="Adjacent" />
+  <disable_collisions link1="left_finger_dist_link" link2="tool_frame" reason="Adjacent" />
+  <disable_collisions link1="left_finger_dist_link" link2="upper_wrist_link" reason="Adjacent" />
+  <disable_collisions link1="left_finger_prox_link" link2="right_finger_dist_link" reason="Adjacent" />
+  <disable_collisions link1="left_finger_prox_link" link2="right_finger_prox_link" reason="Adjacent" />
+  <disable_collisions link1="left_finger_prox_link" link2="tool_frame" reason="Adjacent" />
+  <disable_collisions link1="left_finger_prox_link" link2="upper_wrist_link" reason="Adjacent" />
+  <disable_collisions link1="lower_wrist_link" link2="upper_wrist_link" reason="Adjacent" />
+  <disable_collisions link1="right_finger_dist_link" link2="right_finger_prox_link" reason="Adjacent" />
+  <disable_collisions link1="right_finger_dist_link" link2="tool_frame" reason="Adjacent" />
+  <disable_collisions link1="right_finger_dist_link" link2="upper_wrist_link" reason="Adjacent" />
+  <disable_collisions link1="right_finger_prox_link" link2="tool_frame" reason="Adjacent" />
+  <disable_collisions link1="right_finger_prox_link" link2="upper_wrist_link" reason="Adjacent" />
+  <disable_collisions link1="tool_frame" link2="upper_wrist_link" reason="Adjacent" />
+</robot>
