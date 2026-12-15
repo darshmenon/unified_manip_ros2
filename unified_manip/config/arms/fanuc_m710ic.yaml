@@ -1,7 +1,9 @@
-name: fanuc_crx10
+name: fanuc_m710ic
 joints: [joint_1, joint_2, joint_3, joint_4, joint_5, joint_6]
 trajectory_topic: /joint_trajectory_controller/joint_trajectory
 position_topic: /forward_position_controller/commands
 joint_states_topic: /joint_states
 moveit_group: manipulator
 home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+urdf: robots/fanuc_m710ic/fanuc_m710ic.urdf
+srdf: robots/fanuc_m710ic/fanuc_m710ic.srdf

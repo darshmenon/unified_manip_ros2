@@ -5,3 +5,5 @@ position_topic: /forward_position_controller/commands
 joint_states_topic: /joint_states
 moveit_group: xarm7
 home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+urdf: robots/xarm7/xarm7.urdf
+srdf: robots/xarm7/xarm7.srdf

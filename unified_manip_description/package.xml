@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>unified_manip_description</name>
+  <version>0.1.0</version>
+  <description>URDF, SRDF and meshes for the arms supported by unified_manip. Each robot keeps its upstream license, see LICENSES.md.</description>
+  <maintainer email="darshmenon02@gmail.com">darshmenon</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

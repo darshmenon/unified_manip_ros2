@@ -13,6 +13,8 @@ class ArmConfig:
     joint_states_topic: str = '/joint_states'
     moveit_group: str = ''
     home: List[float] = field(default_factory=list)
+    urdf: str = ''  # path relative to unified_manip_description/share
+    srdf: str = ''
 
     @property
     def dof(self):

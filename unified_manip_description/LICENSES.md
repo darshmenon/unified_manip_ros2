@@ -1,0 +1,12 @@
+# Third-party robot descriptions
+
+Copied from upstream packages and kept under their own licenses. The repo's Apache-2.0 license covers only the code outside `robots/`.
+
+| robots | source |
+|---|---|
+| ur3, ur5e, ur10, ur10e | Universal Robots ROS 2 description (BSD-3 for the URDF, UR's terms for meshes), via a local `ur_description` |
+| xarm5, xarm6, xarm7 | UFACTORY xarm_ros2 (BSD-3) |
+| franka (FR3) | frankaemika/franka_description (Apache-2.0) |
+| panda, fanuc_m710ic | moveit_resources (BSD-3) |
+
+Check each upstream license before redistributing the meshes commercially.

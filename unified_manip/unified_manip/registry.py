@@ -39,3 +39,12 @@ def load_arm(name_or_path):
         path = os.path.join(get_package_share_directory('unified_manip'), 'config', 'arms', f'{name_or_path}.yaml')
     with open(path) as f:
         return ArmConfig(**yaml.safe_load(f))
+
+
+def description_paths(arm):
+    """Absolute (urdf, srdf) for an arm, or None where the arm ships without a description."""
+    if not arm.urdf:
+        return None
+    from ament_index_python.packages import get_package_share_directory
+    base = get_package_share_directory('unified_manip_description')
+    return os.path.join(base, arm.urdf), os.path.join(base, arm.srdf)

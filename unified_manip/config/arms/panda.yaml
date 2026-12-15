@@ -5,3 +5,5 @@ position_topic: /forward_position_controller/commands
 joint_states_topic: /joint_states
 moveit_group: panda_arm
 home: [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785]
+urdf: robots/panda/panda.urdf
+srdf: robots/panda/panda.srdf

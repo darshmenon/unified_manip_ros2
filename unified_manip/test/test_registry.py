@@ -30,3 +30,19 @@ def test_builtin_classes_resolve():
 def test_custom_module_class_string():
     cls = registry._load(registry.CONTROLLERS, 'unified_manip.base:ControllerPlugin')
     assert cls is ControllerPlugin
+
+
+DESC = os.path.join(os.path.dirname(__file__), '..', '..', 'unified_manip_description')
+
+
+@pytest.mark.parametrize('path', [p for p in ARMS if 'urdf:' in open(p).read()])
+def test_urdf_srdf_match_arm(path):
+    import xml.etree.ElementTree as ET
+    arm = registry.load_arm(path)
+    urdf = ET.parse(os.path.join(DESC, arm.urdf)).getroot()
+    joints = {j.get('name') for j in urdf.iter('joint')}
+    assert set(arm.joints) <= joints
+    assert os.path.isfile(os.path.join(DESC, arm.srdf))
+    for m in urdf.iter('mesh'):  # every mesh resolves inside the repo
+        rel = m.get('filename').replace('package://unified_manip_description/', '')
+        assert os.path.isfile(os.path.join(DESC, rel)), rel
