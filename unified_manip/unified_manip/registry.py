@@ -16,6 +16,13 @@ PLANNERS = {
 }
 
 
+GRIPPERS = {
+    'none': 'unified_manip.grippers.none:NoGripper',
+    'joint_position': 'unified_manip.grippers.joint_position:JointPositionGripper',
+    'gripper_action': 'unified_manip.grippers.gripper_action:GripperActionGripper',
+}
+
+
 def _load(table, name):
     spec = table.get(name, name)  # a name not in the table is treated as 'module:Class'
     if ':' not in spec:
@@ -30,6 +37,10 @@ def load_controller(name, node, arm):
 
 def load_planner(name, node, arm):
     return _load(PLANNERS, name)(node, arm)
+
+
+def load_gripper(arm, node):
+    return _load(GRIPPERS, arm.gripper.get('plugin', 'none'))(node, arm)
 
 
 def load_arm(name_or_path):

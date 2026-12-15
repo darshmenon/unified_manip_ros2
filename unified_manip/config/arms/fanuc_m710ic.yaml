@@ -7,3 +7,5 @@ moveit_group: manipulator
 home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 urdf: robots/fanuc_m710ic/fanuc_m710ic.urdf
 srdf: robots/fanuc_m710ic/fanuc_m710ic.srdf
+base_link: base_link
+tip_link: tool0

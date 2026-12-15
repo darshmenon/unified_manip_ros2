@@ -32,7 +32,8 @@ def params_for(arm, urdf, srdf):
         'robot_description_semantic': open(srdf).read(),
         'robot_description_kinematics': {arm.moveit_group: {
             'kinematics_solver': 'kdl_kinematics_plugin/KDLKinematicsPlugin',
-            'kinematics_solver_search_resolution': 0.005, 'kinematics_solver_timeout': 0.05}},
+            'kinematics_solver_search_resolution': 0.005, 'kinematics_solver_timeout': 0.05,
+            'position_only_ik': arm.dof < 6}},
         'planning_pipelines': ['ompl'], 'default_planning_pipeline': 'ompl', 'ompl': ompl,
         'publish_robot_description_semantic': True,
         'use_sim_time': False,

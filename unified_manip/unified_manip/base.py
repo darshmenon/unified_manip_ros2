@@ -15,6 +15,10 @@ class ArmConfig:
     home: List[float] = field(default_factory=list)
     urdf: str = ''  # path relative to unified_manip_description/share
     srdf: str = ''
+    base_link: str = ''
+    tip_link: str = ''
+    grasp_orientation: List[float] = field(default_factory=lambda: [1.0, 0.0, 0.0, 0.0])  # x y z w, tool pointing down
+    gripper: dict = field(default_factory=dict)  # {plugin: none|joint_position|gripper_action, ...}
 
     @property
     def dof(self):
@@ -46,6 +50,25 @@ class PlannerPlugin(ABC):
     @abstractmethod
     def plan(self, start: List[float], goal: List[float]):
         """Returns (waypoints, times) or None on failure."""
+
+    def shutdown(self):
+        pass
+
+
+class GripperPlugin(ABC):
+    """Opens and closes the end effector."""
+
+    def __init__(self, node, arm: ArmConfig):
+        self.node = node
+        self.arm = arm
+
+    @abstractmethod
+    def open(self) -> None:
+        ...
+
+    @abstractmethod
+    def close(self) -> None:
+        ...
 
     def shutdown(self):
         pass

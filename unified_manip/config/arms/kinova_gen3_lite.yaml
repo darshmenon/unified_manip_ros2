@@ -4,6 +4,8 @@ trajectory_topic: /joint_trajectory_controller/joint_trajectory
 position_topic: /forward_position_controller/commands
 joint_states_topic: /joint_states
 moveit_group: manipulator
-home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+home: [0.444, -0.763, 1.090, -1.332, -1.213, 0.490]
 urdf: robots/kinova_gen3_lite/kinova_gen3_lite.urdf
 srdf: robots/kinova_gen3_lite/kinova_gen3_lite.srdf
+base_link: base_link
+tip_link: end_effector_link

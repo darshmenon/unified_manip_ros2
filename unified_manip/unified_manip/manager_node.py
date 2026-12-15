@@ -6,6 +6,8 @@ changing `controller` or `planner` at runtime swaps the plugin without a restart
   ros2 topic pub --once /manip_manager/go_home std_msgs/Empty
 """
 import rclpy
+from rclpy.callback_groups import ReentrantCallbackGroup
+from rclpy.executors import MultiThreadedExecutor
 from rcl_interfaces.msg import SetParametersResult
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
@@ -24,9 +26,10 @@ class Manager(Node):
         self.q = None
         self.controller = registry.load_controller(self.get_parameter('controller').value, self, self.arm)
         self.planner = registry.load_planner(self.get_parameter('planner').value, self, self.arm)
-        self.create_subscription(JointState, self.arm.joint_states_topic, self._on_js, 10)
-        self.create_subscription(Float64MultiArray, '~/goal', self._on_goal, 10)
-        self.create_subscription(Empty, '~/go_home', lambda _: self.move(self.arm.home), 10)
+        cb = ReentrantCallbackGroup()  # planners block while waiting, so callbacks must run in parallel
+        self.create_subscription(JointState, self.arm.joint_states_topic, self._on_js, 10, callback_group=cb)
+        self.create_subscription(Float64MultiArray, '~/goal', self._on_goal, 10, callback_group=cb)
+        self.create_subscription(Empty, '~/go_home', lambda _: self.move(self.arm.home), 10, callback_group=cb)
         self.add_on_set_parameters_callback(self._on_params)
         self.get_logger().info(f'arm={self.arm.name} controller={self.controller.__class__.__name__} '
                                f'planner={self.planner.__class__.__name__}')
@@ -74,7 +77,9 @@ def main():
     rclpy.init()
     node = Manager()
     try:
-        rclpy.spin(node)
+        ex = MultiThreadedExecutor(num_threads=4)
+        ex.add_node(node)
+        ex.spin()
     finally:
         node.destroy_node()
         rclpy.shutdown()

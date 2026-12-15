@@ -7,3 +7,5 @@ moveit_group: manipulator
 home: [0.0966, -1.4885, 1.9917, -2.0739, -1.5708, -1.4742]
 urdf: robots/ur3/ur3.urdf
 srdf: robots/ur3/ur3.srdf
+base_link: base_link
+tip_link: tool0

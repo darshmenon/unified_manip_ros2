@@ -4,6 +4,8 @@ trajectory_topic: /xarm5_traj_controller/joint_trajectory
 position_topic: /forward_position_controller/commands
 joint_states_topic: /joint_states
 moveit_group: manipulator
-home: [0.0, 0.0, 0.0, 0.0, 0.0]
+home: [0.812, 0.704, -1.839, 1.183, 0.920]
 urdf: robots/xarm5/xarm5.urdf
 srdf: robots/xarm5/xarm5.srdf
+base_link: link_base
+tip_link: link_eef

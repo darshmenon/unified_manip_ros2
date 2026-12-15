@@ -4,6 +4,8 @@ trajectory_topic: /lbr/joint_trajectory_controller/joint_trajectory
 position_topic: /forward_position_controller/commands
 joint_states_topic: /joint_states
 moveit_group: manipulator
-home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+home: [-0.155, 1.128, 0.455, -0.790, -0.551, 1.089, 0.943]
 urdf: robots/kuka_iiwa7/kuka_iiwa7.urdf
 srdf: robots/kuka_iiwa7/kuka_iiwa7.srdf
+base_link: lbr_link_0
+tip_link: lbr_link_ee
