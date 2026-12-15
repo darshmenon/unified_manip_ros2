@@ -29,11 +29,22 @@ def search(name, n=30000, seed=0):
     tip = arm['tip_link']
 
     def pose(q):
-        return link_poses(root, dict(zip(arm['joints'], q)))[tip]
+        """Tool pose relative to the base link, but with axes kept in the WORLD frame (so 'down' and 'height' mean
+        gravity even for arms whose base frame is rotated, like the shoulder-mounted OpenArm)."""
+        poses = link_poses(root, dict(zip(arm['joints'], q)))
+        T = poses[tip].copy()
+        T[:3, 3] -= poses[arm['base_link']][:3, 3]
+        return T
+
+    def base_frame_quat(q):
+        from scipy.spatial.transform import Rotation
+        poses = link_poses(root, dict(zip(arm['joints'], q)))
+        return Rotation.from_matrix((np.linalg.inv(poses[arm['base_link']]) @ poses[tip])[:3, :3]).as_quat()
 
     # reach estimate: farthest tip distance over random configs
     rng = np.random.default_rng(seed)
     reach = max(np.linalg.norm(pose(mid + rng.uniform(-1, 1, len(mid)) * half)[:3, 3]) for _ in range(300))
+    hanging = pose(np.zeros(len(mid)))[2, 3] < -0.05
     best, best_score = None, -1
     for _ in range(n):
         q = mid + rng.uniform(-0.55, 0.55, len(mid)) * half
@@ -43,7 +54,8 @@ def search(name, n=30000, seed=0):
             continue
         r = np.linalg.norm(T[:2, 3])
         h = T[2, 3]
-        if not (0.30 * reach < r < 0.75 * reach and 0.15 * reach < h < 0.85 * reach):
+        hmin = -0.85 * reach if hanging else 0.15 * reach  # shoulder-mounted arms (OpenArm) work below their base
+        if not (0.30 * reach < r < 0.75 * reach and hmin < h < 0.85 * reach):
             continue
         J = np.zeros((6, len(q)))
         for i in range(len(q)):
@@ -58,14 +70,15 @@ def search(name, n=30000, seed=0):
         score = manip * (0.3 + margin) * (0.5 + down - 0.97) * (1.0 - abs(np.arctan2(T[1, 3], T[0, 3])) / np.pi * 0.9)
         if score > best_score:
             best, best_score = (q, T), score
-    return arm, best
+    return arm, best, base_frame_quat
 
 
 if __name__ == '__main__':
     for name in sys.argv[1:]:
-        arm, best = search(name)
+        arm, best, bq = search(name)
         if best is None:
             print(f'{name}: nothing found')
             continue
         q, T = best
         print(f'{name}: home: [{", ".join(f"{v:.3f}" for v in q)}]   # tip at {np.round(T[:3, 3], 3).tolist()}')
+        print(f'{name}: grasp_orientation: [{", ".join(f"{v:.4f}" for v in bq(q))}]   # tool orientation in the base frame')

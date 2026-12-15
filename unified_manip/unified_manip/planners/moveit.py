@@ -45,7 +45,7 @@ class MoveItPlanner(PlannerPlugin):
 
     def _plan(self, constraints, timeout=10.0):
         log = self.node.get_logger()
-        if not self.client.wait_for_server(timeout_sec=2.0):
+        if not self.client.wait_for_server(timeout_sec=20.0):  # move_group takes a while to load big meshes
             log.error('move_group action server not available')
             return None
         req = MotionPlanRequest(group_name=self.arm.moveit_group, num_planning_attempts=5,

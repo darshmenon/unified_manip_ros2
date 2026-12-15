@@ -12,8 +12,9 @@ setup(
         ('share/' + package_name + '/config/arms', glob('config/arms/*.yaml')),
         ('share/' + package_name + '/launch', glob('launch/*.py')),
         ('share/' + package_name + '/config', ['config/ompl_planning.yaml']),
+        ('share/' + package_name + '/worlds', glob('worlds/*.sdf')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    entry_points={'console_scripts': ['manager = unified_manip.manager_node:main', 'fake_joint_states = unified_manip.fake_joint_states:main', 'perception = unified_manip.perception.pointcloud_node:main', 'pick_place = unified_manip.pick_place.node:main']},
+    entry_points={'console_scripts': ['manager = unified_manip.manager_node:main', 'fake_joint_states = unified_manip.fake_joint_states:main', 'perception = unified_manip.perception.pointcloud_node:main', 'pick_place = unified_manip.pick_place.node:main', 'gazebo_sync = unified_manip.gazebo_sync:main']},
 )

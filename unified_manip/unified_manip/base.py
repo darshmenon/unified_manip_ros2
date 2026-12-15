@@ -18,6 +18,7 @@ class ArmConfig:
     base_link: str = ''
     tip_link: str = ''
     grasp_orientation: List[float] = field(default_factory=lambda: [1.0, 0.0, 0.0, 0.0])  # x y z w, tool pointing down
+    object_x: float = 0.45  # where the demo objects and camera sit in front of the arm (Gazebo world)
     gripper: dict = field(default_factory=dict)  # {plugin: none|joint_position|gripper_action, ...}
 
     @property

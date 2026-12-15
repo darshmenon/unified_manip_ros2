@@ -64,7 +64,7 @@ try:
         msg = PoseArray(poses=[pick, place])
         msg.header.frame_id = arm.base_link
         pub.publish(msg)
-        for _ in range(240):
+        for _ in range(520):
             spin(0.25)
             if any(s == 'DONE' or s.startswith('FAIL') for s in status):
                 break

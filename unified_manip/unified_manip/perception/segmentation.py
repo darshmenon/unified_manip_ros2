@@ -69,11 +69,25 @@ def describe(c):
                           yaw=float(np.arctan2(major[1], major[0])), n_points=len(c))
 
 
-def detect(pts, crop=None, voxel=0.01, plane_dist=0.01, tol=0.03, min_points=30, remove_table=True):
+def detect(pts, crop=None, voxel=0.01, plane_dist=0.01, tol=0.03, min_points=30, remove_table=True, min_height=0.02, exclude_radius=0.0, rest_tol=None, self_points=None, self_radius=0.1):
     pts = pts[np.isfinite(pts).all(axis=1)]
     if crop is not None:
         pts = crop_box(pts, crop)
+    if self_points is not None and len(self_points):  # the robot's own links, from its URDF and joint state
+        pts = pts[cKDTree(self_points).query(pts)[0] > self_radius]
+    if exclude_radius > 0:  # the arm itself stands at the origin of its base frame: never treat it as an object
+        pts = pts[np.hypot(pts[:, 0], pts[:, 1]) > exclude_radius]
     pts = voxel_downsample(pts, voxel)
+    plane = None
     if remove_table:
-        pts, _ = remove_plane(pts, plane_dist)
-    return sorted((describe(c) for c in cluster(pts, tol, min_points)), key=lambda o: -o.top)
+        pts, plane = remove_plane(pts, plane_dist)
+    clusters = cluster(pts, tol, min_points)
+    if plane is not None:  # keep only things standing on the table: drop table edges and anything below the plane
+        n, d = plane
+        if n[2] < 0:
+            n, d = -n, -d
+        # tall enough and nothing below the plane (table edges). rest_tol is off by default: seen from above, a tall
+        # object shows only its top face, so 'lowest point near the table' would reject real objects.
+        clusters = [c for c in clusters if (c @ n + d).max() >= min_height and (c @ n + d).min() > -plane_dist * 2
+                    and (rest_tol is None or (c @ n + d).min() <= rest_tol)]
+    return sorted((describe(c) for c in clusters), key=lambda o: -o.top)

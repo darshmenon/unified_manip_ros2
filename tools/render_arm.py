@@ -21,63 +21,8 @@ OUT = os.path.join(ROOT, 'docs', 'images')
 W, H = 1920, 1080
 
 
-def rpy_to_mat(rpy):
-    r, p, y = rpy
-    cr, sr, cp, sp, cy, sy = np.cos(r), np.sin(r), np.cos(p), np.sin(p), np.cos(y), np.sin(y)
-    return np.array([[cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr],
-                     [sy * cp, sy * sp * sr + cy * cr, sy * sp * cr - cy * sr],
-                     [-sp, cp * sr, cp * cr]])
-
-
-def origin(el):
-    T = np.eye(4)
-    o = el.find('origin') if el is not None else None
-    if o is not None:
-        T[:3, 3] = [float(v) for v in o.get('xyz', '0 0 0').split()]
-        T[:3, :3] = rpy_to_mat([float(v) for v in o.get('rpy', '0 0 0').split()])
-    return T
-
-
-def axis_angle(axis, a):
-    axis = np.array(axis, float)
-    axis /= np.linalg.norm(axis)
-    x, y, z = axis
-    c, s, C = np.cos(a), np.sin(a), 1 - np.cos(a)
-    T = np.eye(4)
-    T[:3, :3] = [[x * x * C + c, x * y * C - z * s, x * z * C + y * s],
-                 [y * x * C + z * s, y * y * C + c, y * z * C - x * s],
-                 [z * x * C - y * s, z * y * C + x * s, z * z * C + c]]
-    return T
-
-
-def link_poses(root, q):
-    joints = {j.get('name'): j for j in root.findall('joint') if j.find('parent') is not None}
-    for name, j in joints.items():  # mimic joints follow their master
-        m = j.find('mimic')
-        if m is not None and name not in q:
-            q[name] = float(m.get('multiplier', 1)) * q.get(m.get('joint'), 0.0) + float(m.get('offset', 0))
-    by_parent = {}
-    for j in joints.values():
-        by_parent.setdefault(j.find('parent').get('link'), []).append(j)
-    children = {j.find('child').get('link') for j in joints.values()}
-    base = next(l.get('name') for l in root.findall('link') if l.get('name') not in children)
-    q = dict(q)
-    poses = {base: np.eye(4)}
-    stack = [base]
-    while stack:
-        link = stack.pop()
-        for j in by_parent.get(link, []):
-            T = poses[link] @ origin(j)
-            if j.get('type') in ('revolute', 'continuous'):
-                T = T @ axis_angle([float(v) for v in (j.find('axis').get('xyz') if j.find('axis') is not None else '1 0 0').split()], q.get(j.get('name'), 0.0))
-            elif j.get('type') == 'prismatic':
-                ax = np.array([float(v) for v in j.find('axis').get('xyz').split()])
-                P = np.eye(4)
-                P[:3, 3] = ax / np.linalg.norm(ax) * q.get(j.get('name'), 0.0)
-                T = T @ P
-            poses[j.find('child').get('link')] = T
-            stack.append(j.find('child').get('link'))
-    return poses
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'unified_manip'))
+from unified_manip.urdf_fk import axis_angle, link_poses, origin, rpy_to_mat  # noqa: E402,F401
 
 
 def build(urdf_path, q):
@@ -95,7 +40,7 @@ def build(urdf_path, q):
                 f = g.find('mesh').get('filename').replace('package://unified_manip_description/', DESC + '/')
                 if not os.path.isfile(f):
                     continue
-                m = trimesh.load(f, force='mesh')
+                m = trimesh.load(f, force='scene')  # keeps the vendor's embedded colors and textures
                 sc = g.find('mesh').get('scale')
                 if sc:
                     m.apply_scale([float(v) for v in sc.split()])
@@ -108,15 +53,29 @@ def build(urdf_path, q):
                 m = trimesh.creation.icosphere(radius=float(g.find('sphere').get('radius')))
             if m is None:
                 continue
-            m = m.copy()
+            m = m.copy() if hasattr(m, 'copy') else m
             m.apply_transform(T)
             mat = vis.find('material')
             rgba = None
             if mat is not None:
                 col = mat.find('color')
                 rgba = [float(v) for v in col.get('rgba').split()] if col is not None else mats.get(mat.get('name'))
-            meshes.append((m, rgba))
+            parts = list(m.dump()) if isinstance(m, trimesh.Scene) else [m]
+            for part in parts:
+                native = part.visual.kind in ('face', 'vertex', 'texture') and not _is_default_color(part)
+                meshes.append((part, None if native else rgba))
     return meshes
+
+
+def _is_default_color(mesh):
+    """trimesh gives uncolored meshes a flat default color; treat that as 'no skin'."""
+    try:
+        if mesh.visual.kind == 'texture':
+            return False
+        c = np.asarray(mesh.visual.face_colors if mesh.visual.kind == 'face' else mesh.visual.vertex_colors)
+        return len(np.unique(c, axis=0)) == 1 and tuple(c[0][:3]) == (102, 102, 102)
+    except Exception:
+        return False
 
 
 def look_at(eye, target, up=(0, 0, 1)):
@@ -141,10 +100,12 @@ def render(name):
     lo, hi = np.full(3, np.inf), np.full(3, -np.inf)
     for m, rgba in meshes:
         lo, hi = np.minimum(lo, m.bounds[0]), np.maximum(hi, m.bounds[1])
-        col = rgba if rgba and rgba[3] > 0.05 else palette
-        col = [min(1.0, c * 1.0) for c in col[:3]] + [1.0]
+        if rgba is None:  # the mesh carries its own skin
+            scene.add(pyrender.Mesh.from_trimesh(m, smooth=False))
+            continue
+        col = rgba if rgba[3] > 0.05 else palette
         scene.add(pyrender.Mesh.from_trimesh(m, material=pyrender.MetallicRoughnessMaterial(
-            baseColorFactor=col, metallicFactor=0.2, roughnessFactor=0.55), smooth=False))
+            baseColorFactor=list(col[:3]) + [1.0], metallicFactor=0.2, roughnessFactor=0.55), smooth=False))
     center = (lo + hi) / 2
     size = float(np.linalg.norm(hi - lo))
     floor = trimesh.creation.box([size * 2.2, size * 2.2, 0.004])

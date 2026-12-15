@@ -4,4 +4,9 @@ trajectory_topic: /left_joint_trajectory_controller/joint_trajectory
 position_topic: /forward_position_controller/commands
 joint_states_topic: /joint_states
 moveit_group: left_arm
-home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+home: [0.293, -0.790, 0.485, 1.503, -0.155, -0.214, 0.813]
+urdf: robots/openarm/openarm.urdf
+srdf: robots/openarm/openarm.srdf
+base_link: openarm_left_link0
+tip_link: openarm_left_hand_tcp
+grasp_orientation: [-0.5673, 0.3129, 0.2571, 0.7171]

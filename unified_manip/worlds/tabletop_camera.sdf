@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<!-- World frame == arm base frame: the table top is z=0, the arm sits at the origin, objects 0.45 m in front.
+     An overhead depth camera looks straight down and publishes /camera/points (gz.msgs.PointCloudPacked). -->
+<sdf version="1.9">
+  <world name="tabletop">
+    <physics name="1ms" type="ignored"><max_step_size>0.002</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <gravity>0 0 -9.81</gravity>
+
+    <model name="ground"><static>true</static><link name="l"><visual name="v"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry><material><diffuse>0.32 0.34 0.38 1</diffuse><ambient>0.32 0.34 0.38 1</ambient></material></visual></link><pose>0 0 -0.04 0 0 0</pose></model>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows><pose>0 0 3 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse><specular>0.2 0.2 0.2 1</specular><direction>-0.4 0.3 -1</direction>
+    </light>
+
+@ARM@
+    <model name="table"><static>true</static>
+      <link name="top">
+        <pose>@TABLE_X@ 0 -0.02 0 0 0</pose>
+        <collision name="c"><geometry><box><size>@TABLE_L@ 1.0 0.04</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>@TABLE_L@ 1.0 0.04</size></box></geometry>
+          <material><diffuse>0.55 0.45 0.35 1</diffuse><ambient>0.55 0.45 0.35 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="red_box"><static>true</static><pose>@OBJ_X@ @OBJ_Y@ 0.05 0 0 0.4</pose>
+      <link name="l">
+        <inertial><mass>0.1</mass><inertia><ixx>1e-4</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.06 0.06 0.1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.06 0.06 0.1</size></box></geometry>
+          <material><diffuse>0.85 0.1 0.1 1</diffuse><ambient>0.85 0.1 0.1 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="blue_cylinder"><static>true</static><pose>@CYL_X@ @CYL_Y@ 0.04 0 0 0</pose>
+      <link name="l">
+        <inertial><mass>0.1</mass><inertia><ixx>1e-4</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia></inertial>
+        <collision name="c"><geometry><cylinder><radius>0.03</radius><length>0.08</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.03</radius><length>0.08</length></cylinder></geometry>
+          <material><diffuse>0.1 0.2 0.85 1</diffuse><ambient>0.1 0.2 0.85 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="camera"><static>true</static><pose>@OBJ_X@ @OBJ_Y@ @CAM_Z@ 0 1.5708 0</pose>
+      <link name="camera_link">
+        <visual name="v"><geometry><box><size>0.06 0.1 0.04</size></box></geometry>
+          <material><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+        <sensor name="rgbd_camera" type="rgbd_camera">
+          <always_on>true</always_on><update_rate>10</update_rate><topic>camera</topic>
+          <gz_frame_id>camera_link</gz_frame_id>
+          <camera>
+            <horizontal_fov>1.2</horizontal_fov>
+            <image><width>640</width><height>480</height></image>
+            <clip><near>0.1</near><far>@FAR@</far></clip>
+          </camera>
+        </sensor>
+      </link>
+    </model>
+
+    <!-- Third-person camera for pictures: looks at the table from the front-left -->
+    <model name="overview_camera"><static>true</static><pose>@CAM_X@ @CAM_Y@ @OV_Z@ 0 0.44 @CAM_YAW@</pose>
+      <link name="link">
+        <sensor name="overview" type="camera">
+          <always_on>true</always_on><update_rate>10</update_rate><topic>overview</topic>
+          <gz_frame_id>overview_link</gz_frame_id>
+          <camera>
+            <horizontal_fov>1.25</horizontal_fov>
+            <image><width>1920</width><height>1080</height></image>
+            <clip><near>0.1</near><far>10</far></clip>
+          </camera>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

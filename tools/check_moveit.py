@@ -70,7 +70,8 @@ def check(name):
         goal = list(arm.home)
         goal[0] += 0.2
         goal[1] += 0.1
-        time.sleep(4)
+        planner.client.wait_for_server(timeout_sec=60.0)  # big meshes make move_group slow to start
+        time.sleep(3)
         res = planner.plan(list(arm.home), goal)
         if res is None:
             return 'FAIL (no plan; see ' + log.name + ')'
